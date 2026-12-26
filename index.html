@@ -1,0 +1,92 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For My Baby ♡</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- OPENING PAGE -->
+    <main class="welcome" id="welcome">
+        <p class="small-text">A LITTLE SURPRISE FOR YOU</p>
+        <h1>Happy Birthday,</h1>
+        <h2>My Baby ♡</h2>
+        <p class="message">Today is all about you. I hope this little surprise makes you smile.</p>
+        <button id="openBtn">Open your surprise ♡</button>
+        <p class="footer-text">Made with love, just for you.</p>
+    </main>
+
+    <!-- SURPRISE PAGE -->
+    <section id="surprise" class="surprise hidden">
+
+        <div class="intro">
+            <p class="small-text">TODAY IS YOUR DAY</p>
+            <h1>To My Baby ♡</h1>
+            <p class="message">I made this little space just for you. Every part of it comes from my heart.</p>
+            <h2 class="birthday-text">Happy Birthday, My Beloved Baby!</h2>
+            <p class="message">I hope your day is filled with happiness, laughter, and everything you deserve.</p>
+        </div>
+
+        <!-- OUR MEMORIES -->
+        <div class="memories">
+            <h2>Our Little Memories</h2>
+            <p class="memory-intro">Some memories are too special to forget.</p>
+
+            <div class="photo-gallery">
+                <img src="assets/Babypic.jpeg.jpg" alt="Our first memory">
+                <img src="assets/cute.jpeg.jpg" alt="Another special memory">
+            </div>
+
+            <!-- VIDEO -->
+            <div class="video-section">
+                <p class="small-text">A MEMORABLE VIDEO YOU SENT TO ME</p>
+                <h3>♡</h3>
+                <video controls playsinline preload="metadata">
+                    <source src="assets/video.mp4.mp4" type="video/mp4">
+                    Your browser does not support video playback.
+                </video>
+            </div>
+        </div>
+
+        <!-- LOVE LETTER -->
+        <div class="love-letter">
+            <p class="small-text">WORDS FROM MY HEART</p>
+            <h2>A Letter For You ♡</h2>
+
+            <div class="letter-content">
+                <p>To my Baby,</p>
+                <p>Happy Birthday, my love! I just want you to know how special you are to me.</p>
+                <p>Thank you for being part of my life. I hope you never forget how much you are loved and appreciated.</p>
+                <p>May this new chapter bring you happiness, beautiful memories, and everything your heart wishes for.</p>
+                <p>I will always be grateful to have you.</p>
+                <p class="signature">With all my love,<br>Yours always ♡</p>
+            </div>
+        </div>
+
+        <!-- ENDING -->
+        <footer class="ending">
+            <h2>Forever grateful for you. ♡</h2>
+            <p>Happy Birthday, My Baby.</p>
+            <p class="footer-text">Made with love, just for you.</p>
+        </footer>
+
+    </section>
+
+    <!-- BACKGROUND MUSIC -->
+    <audio id="bgMusic" loop preload="auto">
+        <source src="./assets/music.mp3" type="audio/mpeg">
+    </audio>
+
+    <!-- MUSIC BUTTON -->
+    <button id="musicBtn" class="music-control hidden" type="button">
+        ♫ Play Music
+    </button>
+
+    <script src="script.js"></script>
+</body>
+</html>
