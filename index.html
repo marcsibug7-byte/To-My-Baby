@@ -5,6 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>For My Baby ♡</title>
+
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
@@ -18,7 +19,8 @@
         <h2>My Baby ♡</h2>
         <p class="message">Today is all about you. I hope this little surprise makes you smile.</p>
         <button id="openBtn">Open your surprise ♡</button>
-        <p class="footer-text">Made with love, just for you.</p>
+        <p class="footer-text">Made with love, just for you.  
+        </p>
     </main>
 
     <!-- SURPRISE PAGE -->
@@ -28,29 +30,78 @@
             <p class="small-text">TODAY IS YOUR DAY</p>
             <h1>To My Baby ♡</h1>
             <p class="message">I made this little space just for you. Every part of it comes from my heart.</p>
-            <h2 class="birthday-text">Happy Birthday, My Beloved Baby!</h2>
-            <p class="message">I hope your day is filled with happiness, laughter, and everything you deserve.</p>
+            <h2 class="birthday-text">Happy Birthday, MY BABY!</h2>
+            <p class="message">I hope your day will always filled with happiness, laughter, and everything you deserve.</p>
         </div>
 
         <!-- OUR MEMORIES -->
-        <div class="memories">
-            <h2>Our Little Memories</h2>
-            <p class="memory-intro">Some memories are too special to forget.</p>
+        <section class="memories">
+            <p class="memory-intro">A picture that reminds me of you.</p>
 
-            <div class="photo-gallery">
-                <img src="assets/Babypic.jpeg.jpg" alt="Our first memory">
-                <img src="assets/cute.jpeg.jpg" alt="Another special memory">
+            <div class="memory-layout">
+
+                <!-- TOP: PHOTO LEFT, TEXT RIGHT -->
+                <div class="memory-row">
+                    <div class="memory-photo">
+                        <img src="assets/Babypic.jpeg.jpg" alt="Our special memory">
+                    </div>
+
+                    <div class="memory-text">
+                        <h3>♡</h3>
+
+                        <p>My Baby,</p>
+                        <p>
+                            Eto yung pinaka unang sinend mo saakin na baby pic mo HAHAHA (OO PINASEND KO ULIT KASI NA WAWALA PHOTOS KO), ang super yabang mo dito kasi naka patong 
+                            payung isa mong legs mo.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- BOTTOM: TEXT LEFT, PHOTO RIGHT -->
+                <div class="memory-row reverse">
+
+                    <div class="memory-text">
+                        <h3>♡</h3>
+
+                        <p>
+                            Nakita kodin kanina to while scrolling sa Photos ko, and naalala ko eto yung pinaka una nating ginamit tong 
+                            sticker nato and eventually lagi nanatin ginagamit, wala lang ang cute lang para saakin kaya sinali ko NYAHAHAHA
+                        </p>
+
+                        <p class="signature">I LOVE MY BABY SO MUCHH ♡</p>
+                    </div>
+
+                    <div class="memory-photo">
+                        <img src="assets/cute.jpeg.jpg" alt="Another special memory">
+                    </div>
+
+                </div>
+
+            </div>
+        </section>
+
+        <!-- VIDEO SECTION -->
+        <div class="video-section">
+
+            <h3>♡</h3>
+
+            <video controls playsinline preload="metadata">
+                <source src="assets/video.mp4.mp4" type="video/mp4">
+                Your browser does not support video playback.
+            </video>
+
+            <!-- MESSAGE BELOW VIDEO -->
+            <div class="video-message">
+
+                <p>
+                    Every second of this video holds a little
+                    piece in my heart. For me its not just a simple "Eye liner check" it always a reminder for me how beautiful you are 
+                    and how you always flex your Kilay to me.
+                </p>
+
+                <p class="signature">♡</p>
             </div>
 
-            <!-- VIDEO -->
-            <div class="video-section">
-                <p class="small-text">A MEMORABLE VIDEO YOU SENT TO ME</p>
-                <h3>♡</h3>
-                <video controls playsinline preload="metadata">
-                    <source src="assets/video.mp4.mp4" type="video/mp4">
-                    Your browser does not support video playback.
-                </video>
-            </div>
         </div>
 
         <!-- LOVE LETTER -->
@@ -60,19 +111,34 @@
 
             <div class="letter-content">
                 <p>To my Baby,</p>
-                <p>Happy Birthday, my love! I just want you to know how special you are to me.</p>
-                <p>Thank you for being part of my life. I hope you never forget how much you are loved and appreciated.</p>
-                <p>May this new chapter bring you happiness, beautiful memories, and everything your heart wishes for.</p>
-                <p>I will always be grateful to have you.</p>
-                <p class="signature">With all my love,<br>Yours always ♡</p>
+
+                <p>
+                    On your special day, I just want to remind you how much you mean to me. Thank you for the happiness, laughter, and beautiful moments you bring into my life.
+                </p>
+
+                <p>
+                    I hope this new chapter brings you peace, exciting opportunities, and all the little things that make you smile. You deserve to feel loved and appreciated, today and every day.
+                </p>
+
+                <p>
+                    Thank you for being you. I’m grateful for every memory we’ve made, and I look forward to making many more with you.
+                </p>
+
+                <p>I will always be grateful to have you.
+                    Enjoy your day, Baby. I LOVE YOU SO MUCHH:))
+                </p>
+
+                <p class="signature">
+                    With all my love,<br>
+                    Yours always ♡
+                </p>
             </div>
         </div>
 
         <!-- ENDING -->
         <footer class="ending">
-            <h2>Forever grateful for you. ♡</h2>
+            <h2>Im always forever grateful for you. ♡</h2>
             <p>Happy Birthday, My Baby.</p>
-            <p class="footer-text">Made with love, just for you.</p>
         </footer>
 
     </section>

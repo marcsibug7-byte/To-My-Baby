@@ -98,13 +98,14 @@ button:hover {
     margin-top: 35px;
 }
 
+/* MEMORIES SECTION */
+
 .memories {
-    max-width: 850px;
+    max-width: 760px;
     margin: 0 auto 90px;
 }
 
-.memories h2,
-.love-letter h2 {
+.memories > h2 {
     font-size: 35px;
     margin-bottom: 12px;
 }
@@ -112,27 +113,76 @@ button:hover {
 .memory-intro {
     color: #806F5E;
     font-size: 13px;
-    margin-bottom: 30px;
+    margin-bottom: 45px;
 }
 
-.photo-gallery {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 20px;
-    max-width: 700px;
-    margin: auto;
+.memory-layout {
+    display: flex;
+    flex-direction: column;
+    gap: 45px;
 }
 
-.photo-gallery img {
+.memory-row {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 35px;
     width: 100%;
-    height: 380px;
-    object-fit: cover;
-    border-radius: 12px;
-    box-shadow: 0 8px 25px rgba(81, 68, 56, 0.10);
 }
+
+.memory-photo {
+    width: 34%;
+    max-width: 220px;
+    flex-shrink: 0;
+}
+
+.memory-photo img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+    border-radius: 10px;
+    box-shadow: 0 8px 22px rgba(81, 68, 56, 0.12);
+}
+
+.memory-text {
+    flex: 1;
+    max-width: 350px;
+    text-align: center;
+    padding: 15px;
+}
+
+.memory-text .small-text {
+    font-size: 9px;
+    margin-bottom: 12px;
+}
+
+.memory-text h3 {
+    font-size: 25px;
+    color: #806F5E;
+    margin-bottom: 18px;
+}
+
+.memory-text p {
+    font-size: 13px;
+    line-height: 1.9;
+    color: #806F5E;
+    margin-bottom: 15px;
+}
+
+.memory-text .signature {
+    font-family: 'Playfair Display', serif;
+    font-size: 17px;
+    color: #514438;
+    font-style: italic;
+    margin-top: 20px;
+}
+
+/* VIDEO */
 
 .video-section {
-    margin-top: 70px;
+    margin: 70px auto 90px;
+    padding: 0 20px;
 }
 
 .video-section h3 {
@@ -150,12 +200,19 @@ button:hover {
     box-shadow: 0 8px 25px rgba(81, 68, 56, 0.10);
 }
 
+/* LOVE LETTER */
+
 .love-letter {
     max-width: 650px;
     margin: 0 auto 90px;
     background: #EEE6DA;
     padding: 45px 35px;
     border-radius: 12px;
+}
+
+.love-letter h2 {
+    font-size: 35px;
+    margin-bottom: 12px;
 }
 
 .letter-content {
@@ -176,6 +233,8 @@ button:hover {
     margin-top: 30px;
 }
 
+/* ENDING */
+
 .ending {
     padding: 40px 20px 70px;
 }
@@ -184,6 +243,8 @@ button:hover {
     font-size: 30px;
     margin-bottom: 15px;
 }
+
+/* MUSIC BUTTON */
 
 .music-control {
     position: fixed;
@@ -194,28 +255,56 @@ button:hover {
     box-shadow: 0 4px 15px rgba(0, 0, 0, 0.12);
 }
 
+/* ANIMATION */
+
 @keyframes fadeIn {
     from {
         opacity: 0;
         transform: translateY(15px);
     }
+
     to {
         opacity: 1;
         transform: translateY(0);
     }
 }
 
+/* MOBILE RESPONSIVE */
+
 @media (max-width: 600px) {
     .surprise {
         padding: 50px 16px 20px;
     }
 
-    .photo-gallery {
-        grid-template-columns: 1fr;
+    .memory-layout {
+        gap: 35px;
     }
 
-    .photo-gallery img {
-        height: 320px;
+    .memory-row {
+        gap: 12px;
+    }
+
+    .memory-photo {
+        width: 38%;
+        max-width: 160px;
+    }
+
+    .memory-text {
+        padding: 5px;
+    }
+
+    .memory-text h3 {
+        font-size: 19px;
+    }
+
+    .memory-text p {
+        font-size: 11px;
+        line-height: 1.7;
+    }
+
+    .memory-text .small-text {
+        font-size: 8px;
+        letter-spacing: 1.5px;
     }
 
     .love-letter {
@@ -226,4 +315,31 @@ button:hover {
         right: 12px;
         bottom: 12px;
     }
+}
+.video-message {
+    max-width: 500px;
+    margin: 25px auto 0;
+    padding: 25px;
+    background: #EEE6DA;
+    border-radius: 12px;
+    text-align: center;
+}
+
+.video-message h3 {
+    font-size: 25px;
+    color: #806F5E;
+    margin-bottom: 15px;
+}
+
+.video-message p {
+    font-size: 13px;
+    line-height: 1.9;
+    color: #806F5E;
+}
+
+.video-message .signature {
+    font-family: 'Playfair Display', serif;
+    font-size: 17px;
+    color: #514438;
+    margin-top: 20px;
 }
