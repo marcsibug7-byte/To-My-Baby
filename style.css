@@ -10,6 +10,7 @@ body {
     color: #514438;
     font-family: 'Poppins', sans-serif;
     text-align: center;
+    overflow-x: hidden;
 }
 
 .welcome {
@@ -78,6 +79,8 @@ button:hover {
     display: none !important;
 }
 
+/* SURPRISE PAGE */
+
 .surprise {
     padding: 70px 20px 30px;
     animation: fadeIn 1.2s ease;
@@ -98,16 +101,11 @@ button:hover {
     margin-top: 35px;
 }
 
-/* MEMORIES SECTION */
+/* MEMORIES */
 
 .memories {
     max-width: 760px;
     margin: 0 auto 90px;
-}
-
-.memories > h2 {
-    font-size: 35px;
-    margin-bottom: 12px;
 }
 
 .memory-intro {
@@ -152,11 +150,6 @@ button:hover {
     padding: 15px;
 }
 
-.memory-text .small-text {
-    font-size: 9px;
-    margin-bottom: 12px;
-}
-
 .memory-text h3 {
     font-size: 25px;
     color: #806F5E;
@@ -198,6 +191,21 @@ button:hover {
     border-radius: 12px;
     background: #DCCDBB;
     box-shadow: 0 8px 25px rgba(81, 68, 56, 0.10);
+}
+
+.video-message {
+    max-width: 500px;
+    margin: 25px auto 0;
+    padding: 25px;
+    background: #EEE6DA;
+    border-radius: 12px;
+    text-align: center;
+}
+
+.video-message p {
+    font-size: 13px;
+    line-height: 1.9;
+    color: #806F5E;
 }
 
 /* LOVE LETTER */
@@ -244,25 +252,119 @@ button:hover {
     margin-bottom: 15px;
 }
 
-/* MUSIC BUTTON */
+/* FLOATING MUSIC PLAYER */
 
 .music-control {
     position: fixed;
-    right: 20px;
-    bottom: 20px;
+    right: 22px;
+    bottom: 22px;
     z-index: 1000;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+
     padding: 12px 20px;
-    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.12);
+    border: 1px solid rgba(255,255,255,0.5);
+    border-radius: 30px;
+
+    background: rgba(121, 95, 82, 0.95);
+    color: #fff;
+
+    font-family: 'Poppins', sans-serif;
+    font-size: 12px;
+    letter-spacing: 0.5px;
+
+    box-shadow: 0 5px 20px rgba(80,55,45,0.18);
+    backdrop-filter: blur(8px);
+
+    transition: background 0.3s ease, transform 0.3s ease;
 }
 
-/* ANIMATION */
+.music-control:hover {
+    background: #60483d;
+    transform: translateY(-3px);
+}
+
+.music-control::after {
+    content: "";
+    display: inline-block;
+    width: 18px;
+    height: 16px;
+
+    background:
+        linear-gradient(#f5d9d5,#f5d9d5) 0 8px / 3px 7px no-repeat,
+        linear-gradient(#f5d9d5,#f5d9d5) 5px 2px / 3px 13px no-repeat,
+        linear-gradient(#f5d9d5,#f5d9d5) 10px 5px / 3px 10px no-repeat,
+        linear-gradient(#f5d9d5,#f5d9d5) 15px 0 / 3px 15px no-repeat;
+}
+
+.music-control.is-playing::after {
+    animation: musicBars 0.7s ease-in-out infinite alternate;
+}
+
+@keyframes musicBars {
+    from { transform: scaleY(0.45); }
+    to { transform: scaleY(1); }
+}
+
+/* FLOATING HEARTS AND FLOWERS */
+
+.floating-decorations {
+    position: fixed;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 50;
+}
+
+.floating-decoration {
+    position: absolute;
+    bottom: -40px;
+    opacity: 0;
+    animation: floatDecoration linear forwards;
+    user-select: none;
+}
+
+@keyframes floatDecoration {
+    0% {
+        transform: translateY(0) rotate(0deg);
+        opacity: 0;
+    }
+
+    15% {
+        opacity: 0.65;
+    }
+
+    85% {
+        opacity: 0.65;
+    }
+
+    100% {
+        transform: translateY(-110vh) rotate(35deg);
+        opacity: 0;
+    }
+}
+
+/* FADE-IN ON SCROLL */
+
+.fade-in-section {
+    opacity: 0;
+    transform: translateY(25px);
+    transition: opacity 1.2s ease, transform 1.2s ease;
+}
+
+.fade-in-section.show {
+    opacity: 1;
+    transform: translateY(0);
+}
 
 @keyframes fadeIn {
     from {
         opacity: 0;
         transform: translateY(15px);
     }
-
     to {
         opacity: 1;
         transform: translateY(0);
@@ -302,246 +404,24 @@ button:hover {
         line-height: 1.7;
     }
 
-    .memory-text .small-text {
-        font-size: 8px;
-        letter-spacing: 1.5px;
-    }
-
     .love-letter {
         padding: 35px 22px;
     }
 
     .music-control {
-        right: 12px;
-        bottom: 12px;
-    }
-}
-.video-message {
-    max-width: 500px;
-    margin: 25px auto 0;
-    padding: 25px;
-    background: #EEE6DA;
-    border-radius: 12px;
-    text-align: center;
-}
-
-.video-message h3 {
-    font-size: 25px;
-    color: #806F5E;
-    margin-bottom: 15px;
-}
-
-.video-message p {
-    font-size: 13px;
-    line-height: 1.9;
-    color: #806F5E;
-}
-
-.video-message .signature {
-    font-family: 'Playfair Display', serif;
-    font-size: 17px;
-    color: #514438;
-    margin-top: 20px;
-}
-/* FINAL SURPRISE BUTTON */
-#finalSurpriseBtn {
-    background: #795f52;
-    color: #fff;
-    border: none;
-    padding: 14px 28px;
-    border-radius: 30px;
-    font-family: 'Poppins', sans-serif;
-    font-size: 14px;
-    cursor: pointer;
-    transition: 0.3s ease;
-}
-
-#finalSurpriseBtn:hover {
-    background: #5f493e;
-    transform: translateY(-3px);
-}
-
-/* FLOWER AND HEART ANIMATION */
-.flower-animation {
-    position: relative;
-    height: 180px;
-    overflow: hidden;
-}
-
-.floating-item {
-    position: absolute;
-    bottom: -30px;
-    animation: floatUp 3.5s ease-in forwards;
-    pointer-events: none;
-}
-
-@keyframes floatUp {
-    0% {
-        transform: translateY(0) rotate(0deg);
-        opacity: 0;
-    }
-    20% {
-        opacity: 1;
-    }
-    100% {
-        transform: translateY(-220px) rotate(35deg);
-        opacity: 0;
+        right: 15px;
+        bottom: 15px;
+        padding: 10px 16px;
+        font-size: 11px;
     }
 }
 
-/* FINAL MESSAGE */
-.final-message {
-    opacity: 0;
-    transform: translateY(15px);
-    transition: opacity 1.5s ease, transform 1.5s ease;
-    padding: 25px 10px;
-}
+/* ACCESSIBILITY */
 
-.final-message.show {
-    opacity: 1;
-    transform: translateY(0);
-}
-
-.final-message h2 {
-    font-family: 'Playfair Display', serif;
-    font-weight: 400;
-}
-
-.final-message p {
-    font-family: 'Poppins', sans-serif;
-}
-/* FLOATING HEARTS AND FLOWERS */
-.floating-decorations {
-    position: fixed;
-    inset: 0;
-    overflow: hidden;
-    pointer-events: none;
-    z-index: 10;
-}
-
-.floating-decoration {
-    position: absolute;
-    bottom: -40px;
-    opacity: 0;
-    animation: floatDecoration linear infinite;
-    user-select: none;
-}
-
-@keyframes floatDecoration {
-    0% {
-        transform: translateY(0) rotate(0deg);
-        opacity: 0;
-    }
-
-    15% {
-        opacity: 0.65;
-    }
-
-    85% {
-        opacity: 0.65;
-    }
-
-    100% {
-        transform: translateY(-110vh) rotate(35deg);
-        opacity: 0;
-    }
-}
-
-/* SOFT FADE-IN ANIMATIONS */
-
-.fade-in-section {
-    opacity: 0;
-    transform: translateY(25px);
-    transition:
-        opacity 1.2s ease,
-        transform 1.2s ease;
-}
-
-.fade-in-section.show {
-    opacity: 1;
-    transform: translateY(0);
-}
-
-/* Respect reduced motion settings */
 @media (prefers-reduced-motion: reduce) {
     .fade-in-section {
         opacity: 1;
         transform: none;
         transition: none;
-    }
-}
-
-/* ELEGANT FLOATING MUSIC PLAYER */
-
-.music-control {
-    position: fixed;
-    bottom: 22px;
-    right: 22px;
-    z-index: 100;
-
-    display: flex;
-    align-items: center;
-    gap: 10px;
-
-    padding: 12px 20px;
-    border: 1px solid rgba(255,255,255,0.5);
-    border-radius: 30px;
-
-    background: rgba(121, 95, 82, 0.92);
-    color: #fff;
-
-    font-family: 'Poppins', sans-serif;
-    font-size: 12px;
-    letter-spacing: 0.5px;
-
-    box-shadow: 0 5px 20px rgba(80, 55, 45, 0.18);
-    backdrop-filter: blur(8px);
-
-    cursor: pointer;
-    transition: all 0.3s ease;
-}
-
-.music-control:hover {
-    transform: translateY(-3px);
-    background: #60483d;
-}
-
-/* Animated music bars */
-.music-control::after {
-    content: "";
-    display: inline-block;
-    width: 18px;
-    height: 15px;
-
-    background:
-        linear-gradient(#f5d9d5, #f5d9d5) 0 8px / 3px 7px no-repeat,
-        linear-gradient(#f5d9d5, #f5d9d5) 5px 2px / 3px 13px no-repeat,
-        linear-gradient(#f5d9d5, #f5d9d5) 10px 5px / 3px 10px no-repeat,
-        linear-gradient(#f5d9d5, #f5d9d5) 15px 0 / 3px 15px no-repeat;
-
-    opacity: 0.7;
-}
-
-/* Bars move only while music is playing */
-.music-control.is-playing::after {
-    animation: musicBars 0.7s ease-in-out infinite alternate;
-}
-
-@keyframes musicBars {
-    0% {
-        transform: scaleY(0.45);
-    }
-    100% {
-        transform: scaleY(1);
-    }
-}
-
-/* Mobile adjustment */
-@media (max-width: 480px) {
-    .music-control {
-        bottom: 15px;
-        right: 15px;
-        padding: 10px 16px;
-        font-size: 11px;
     }
 }
