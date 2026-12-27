@@ -343,3 +343,205 @@ button:hover {
     color: #514438;
     margin-top: 20px;
 }
+/* FINAL SURPRISE BUTTON */
+#finalSurpriseBtn {
+    background: #795f52;
+    color: #fff;
+    border: none;
+    padding: 14px 28px;
+    border-radius: 30px;
+    font-family: 'Poppins', sans-serif;
+    font-size: 14px;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+#finalSurpriseBtn:hover {
+    background: #5f493e;
+    transform: translateY(-3px);
+}
+
+/* FLOWER AND HEART ANIMATION */
+.flower-animation {
+    position: relative;
+    height: 180px;
+    overflow: hidden;
+}
+
+.floating-item {
+    position: absolute;
+    bottom: -30px;
+    animation: floatUp 3.5s ease-in forwards;
+    pointer-events: none;
+}
+
+@keyframes floatUp {
+    0% {
+        transform: translateY(0) rotate(0deg);
+        opacity: 0;
+    }
+    20% {
+        opacity: 1;
+    }
+    100% {
+        transform: translateY(-220px) rotate(35deg);
+        opacity: 0;
+    }
+}
+
+/* FINAL MESSAGE */
+.final-message {
+    opacity: 0;
+    transform: translateY(15px);
+    transition: opacity 1.5s ease, transform 1.5s ease;
+    padding: 25px 10px;
+}
+
+.final-message.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.final-message h2 {
+    font-family: 'Playfair Display', serif;
+    font-weight: 400;
+}
+
+.final-message p {
+    font-family: 'Poppins', sans-serif;
+}
+/* FLOATING HEARTS AND FLOWERS */
+.floating-decorations {
+    position: fixed;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 10;
+}
+
+.floating-decoration {
+    position: absolute;
+    bottom: -40px;
+    opacity: 0;
+    animation: floatDecoration linear infinite;
+    user-select: none;
+}
+
+@keyframes floatDecoration {
+    0% {
+        transform: translateY(0) rotate(0deg);
+        opacity: 0;
+    }
+
+    15% {
+        opacity: 0.65;
+    }
+
+    85% {
+        opacity: 0.65;
+    }
+
+    100% {
+        transform: translateY(-110vh) rotate(35deg);
+        opacity: 0;
+    }
+}
+
+/* SOFT FADE-IN ANIMATIONS */
+
+.fade-in-section {
+    opacity: 0;
+    transform: translateY(25px);
+    transition:
+        opacity 1.2s ease,
+        transform 1.2s ease;
+}
+
+.fade-in-section.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Respect reduced motion settings */
+@media (prefers-reduced-motion: reduce) {
+    .fade-in-section {
+        opacity: 1;
+        transform: none;
+        transition: none;
+    }
+}
+
+/* ELEGANT FLOATING MUSIC PLAYER */
+
+.music-control {
+    position: fixed;
+    bottom: 22px;
+    right: 22px;
+    z-index: 100;
+
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    padding: 12px 20px;
+    border: 1px solid rgba(255,255,255,0.5);
+    border-radius: 30px;
+
+    background: rgba(121, 95, 82, 0.92);
+    color: #fff;
+
+    font-family: 'Poppins', sans-serif;
+    font-size: 12px;
+    letter-spacing: 0.5px;
+
+    box-shadow: 0 5px 20px rgba(80, 55, 45, 0.18);
+    backdrop-filter: blur(8px);
+
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.music-control:hover {
+    transform: translateY(-3px);
+    background: #60483d;
+}
+
+/* Animated music bars */
+.music-control::after {
+    content: "";
+    display: inline-block;
+    width: 18px;
+    height: 15px;
+
+    background:
+        linear-gradient(#f5d9d5, #f5d9d5) 0 8px / 3px 7px no-repeat,
+        linear-gradient(#f5d9d5, #f5d9d5) 5px 2px / 3px 13px no-repeat,
+        linear-gradient(#f5d9d5, #f5d9d5) 10px 5px / 3px 10px no-repeat,
+        linear-gradient(#f5d9d5, #f5d9d5) 15px 0 / 3px 15px no-repeat;
+
+    opacity: 0.7;
+}
+
+/* Bars move only while music is playing */
+.music-control.is-playing::after {
+    animation: musicBars 0.7s ease-in-out infinite alternate;
+}
+
+@keyframes musicBars {
+    0% {
+        transform: scaleY(0.45);
+    }
+    100% {
+        transform: scaleY(1);
+    }
+}
+
+/* Mobile adjustment */
+@media (max-width: 480px) {
+    .music-control {
+        bottom: 15px;
+        right: 15px;
+        padding: 10px 16px;
+        font-size: 11px;
+    }
+}
